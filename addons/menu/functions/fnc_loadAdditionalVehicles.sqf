@@ -6,6 +6,7 @@ Description:
     Load additional buyable static emplacements
 
 Parameters:
+    0: _saveData - hashmap with custom modules' save data <HASHMAP>
 
 Optional:
 
@@ -19,10 +20,14 @@ Author:
 ---------------------------------------------------------------------------- */
 TRACE_1(QFUNC(loadAdditionalVehicles),_this);
 
+if !assert(params[
+    ["_saveData", nil, [createHashMap]]
+]) exitWith {};
+
 if isNil(QGVAR(AdditionalVehicles)) then {
     LOG("loading additional vehicles");
 
-    [QGVAR(AdditionalVehicles)] call A3A_fnc_getStatVariable;
+    GVAR(AdditionalVehicles) = _saveData get QGVAR(AdditionalVehicles);
     
     if ((isNil QGVAR(AdditionalVehicles)) || { !(GVAR(AdditionalVehicles) isEqualType []) }) then {
         LOG("No saved additional Vehicles found, initializing empty array");

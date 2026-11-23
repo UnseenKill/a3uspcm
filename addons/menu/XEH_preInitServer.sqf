@@ -3,14 +3,6 @@
 #include "\x\A3A\addons\core\Includes\script_macros_defines.hpp"
 #include "\x\A3A\addons\core\Includes\cba_events.hpp"
 
-[{
-    [] call FUNC(loadAdditionalBuildables);
-    [] call FUNC(loadAdditionalStatics);
-    [] call FUNC(loadAdditionalUndercoverVehicles);
-    [] call FUNC(loadAdditionalVehicles);
-    [] call FUNC(loadMarkerSizes);
-}] call FUNCMAIN(utilOnA3UServerInitDone);
-
 [CBA_EVENT_MENU_SYNCGVAR, {
     if !assert(params[
         ["_player", nil, [objNull]],
@@ -42,6 +34,14 @@
             server setVariable[_className, _price, true];
         };
     };
+}] call CBA_fnc_addEventHandler;
+
+[CBA_EVENT_SERVER_GAME_LOAD, {
+    call FUNC(loadAdditionalBuildables);
+    call FUNC(loadAdditionalStatics);
+    call FUNC(loadAdditionalUndercoverVehicles);
+    call FUNC(loadAdditionalVehicles);
+    call FUNC(loadMarkerSizes);
 }] call CBA_fnc_addEventHandler;
 
 [CBA_EVENT_SERVER_GAME_SAVE, {
