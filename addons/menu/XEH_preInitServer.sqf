@@ -70,21 +70,6 @@
     if (!isNil QGVAR(MarkerSizes) && { GVAR(MarkerSizes) isEqualType createHashMap }) then {
         _saveData set[QGVAR(MarkerSizes), +GVAR(MarkerSizes)];
     };
-
-    // We accept a client/server "scope-break" here. If LAN hosted, this works
-    // just fine since `A3USPCM_menu_fnc_timerSave` is called on the "server".
-    if (!isNil QGVAR(Timers)) then {
-        _saveData set[QGVAR(Timers), GVAR(Timers) apply {
-            if (_x isEqualType false) then {
-                _x;
-            } else {
-                ASSUME_VARIABLE_TYPE(_x,createHashMap);
-                private _data = +_x;
-                _data set["handle", false];
-                _data;
-            };
-        }];
-    };
 }] call CBA_fnc_addEventHandler;
 
 nil;

@@ -1,5 +1,8 @@
 #include "script_component.hpp"
 
+#include "\x\A3A\addons\core\Includes\script_macros_defines.hpp"
+#include "\x\A3A\addons\core\Includes\cba_events.hpp"
+
 [
     ELSTRING(main,Title),
     QGVAR(InstantHeal),
@@ -103,7 +106,6 @@ GVAR(Timers) = [false, false];
     };
 
     [] call FUNC(diaryInitialize);
-    [] call FUNC(timerRestore);
     [] call FUNC(commanderMenuAppend);
 
     if (!isNil QGVAR(AdditionalBuildables) && { GVAR(AdditionalBuildables) isEqualType [] }) then {
@@ -167,5 +169,67 @@ GVAR(Timers) = [false, false];
 
     A3A_faction_civ get "uniforms" append _uniforms;
 }] call FUNCMAIN(utilOnA3UClientInitDone);
+
+[CBA_EVENT_CLIENT_PLAYER_LOAD, {
+    if !assert(params[
+        ["_saveData", nil, [createHashMap]]
+    ]) exitWith {};
+
+    LOG("Restoring timers...");
+
+    GVAR(Timers) = _saveData get QGVAR(Timers);
+
+    if isNil QGVAR(Timers) then {
+        LOG("No saved timers found, initializing empty array");
+        GVAR(Timers) = [false, false];
+    } else {
+        LOG("Loading saved timers");
+
+        if (GVAR(Timers) isEqualType []) then {
+            GVAR(Timers) = GVAR(Timers) apply {
+                if (_x isEqualType []) then {
+                    ASSUME_VARIABLE_TYPE(_x,[]);
+                    createHashMapFromArray _x;
+                } else {
+                    _x;
+                };
+            };
+        } else {
+            WARNING("Invalid timers data type, initializing with empty array");
+            TRACE_1("invalid value",GVAR(Timers));
+
+            GVAR(Timers) = [false, false];
+        };
+    };
+
+    TRACE_1("loaded",GVAR(Timers));
+
+    GVAR(Timers) apply {
+        if (_x isEqualType createHashMap) then {
+            [_x] call FUNC(timerStart);
+        };
+    };
+}] call CBA_fnc_addEventHandler;
+
+[CBA_EVENT_CLIENT_PLAYER_SAVE, {
+    if !assert(params[
+        ["_saveData", nil, [createHashMap]]
+    ]) exitWith {};
+
+    _saveData deleteAt QGVAR(Timers);
+
+    if (!isNil QGVAR(Timers)) then {
+        _saveData set[QGVAR(Timers), GVAR(Timers) apply {
+            if (_x isEqualType false) then {
+                _x;
+            } else {
+                ASSUME_VARIABLE_TYPE(_x,createHashMap);
+                private _data = +_x;
+                _data set["handle", false];
+                _data;
+            };
+        }];
+    };
+}] call CBA_fnc_addEventHandler;
 
 nil;
