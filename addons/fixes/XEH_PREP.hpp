@@ -1,6 +1,5 @@
 PREP(buyVehicleDialogInit);
 PREP(fixLandingLights);
-PREP(fixSaveLoop);
 PREP(halsStoreDialogAdjust);
 PREP(halsStoreDialogInit);
 PREP(halsStoreDialogUpdateAmount);
