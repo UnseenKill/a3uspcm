@@ -1,7 +1,6 @@
 name = "this-call"
 severity = "Help"
 message = "Redundant _this argument in call"
-note = "An important note"
 help = "Reduce `_this call foo` to `call foo`"
 label = "the marker"
 

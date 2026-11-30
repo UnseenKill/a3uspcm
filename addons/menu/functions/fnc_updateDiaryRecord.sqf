@@ -56,7 +56,7 @@ _lines pushBack "";
 };
 
 if isText(_config >> "updateCallback") then {
-    private _callback = compile format["_this call %1", getText(_config >> "updateCallback")];
+    private _callback = compile getText(_config >> "updateCallback");
     _lines = [player, _record, _config, _lines] call _callback;
 };
 
