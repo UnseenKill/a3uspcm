@@ -68,11 +68,8 @@ tvExpandAll _tree;
 _tree ctrlAddEventHandler["TreeSelChanged", {
     params["_tree","_path"];
 
-    private _data = _tree tvData _path;
     private _count = _tree tvCount[_path select 0];
     private _display = uiNamespace getVariable [QGVAR(menuDisplay), displayNull];
-
-    TRACE_3(QFUNC(onInitPlaylistTree),_path,_count,_data);
 
     if (count _path isEqualTo 1) exitWith {
         _display displayCtrl IDC_RSCA3USPCMTRACKLISTEDITORDIALOG_BTNREMOVE ctrlEnable false;
