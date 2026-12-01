@@ -59,9 +59,7 @@ private _ehID = _mortar addEventHandler["GetIn", {
 
     private _actionId = _unit addAction[
         LLSTRING(Text_Action_GetOutAndCargoLoad),
-        {
-            call FUNC(mortarGetOutAndCargoLoad);
-        },
+        LINKFUNC(mortarGetOutAndCargoLoad),
         [_mortar], 0, false, true, "", "alive _target", 75
     ];
     

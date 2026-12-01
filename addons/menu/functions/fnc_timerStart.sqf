@@ -34,9 +34,7 @@ private _handle = _timer get "handle";
 if (_handle isEqualTo false) then {
     // We could just do `[_timer] call FUNC(timerMonitor);` here, but that 
     // spams the logs with the full spawned code
-    _handle = [_timer] spawn {
-        call FUNC(timerMonitor);
-    };
+    _handle = [_timer] spawn LINKFUNC(timerMonitor);
 
     _timer set ["handle", _handle];
 };

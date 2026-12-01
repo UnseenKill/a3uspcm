@@ -45,7 +45,7 @@ if !GVAR(trackContacts) exitWith {
     };
 };
 
-CBA_UI_SUBSCRIBE(CBA_EVENT_AAFC_CONTACT_UPDATE,{call FUNC(tabletTargetsOnContactUpdate)});
+CBA_UI_SUBSCRIBE(CBA_EVENT_AAFC_CONTACT_UPDATE,LINKFUNC(tabletTargetsOnContactUpdate));
 
 _control = _ctlTabHost controlsGroupCtrl IDC_TARGETS_LBL_DISABLED;
 ctrlDelete _control;
@@ -80,7 +80,7 @@ _control = _ctlTabHost controlsGroupCtrl IDC_TARGETS_LNB_CONTACTS;
 ctrlPosition _control params["","","_lw","_lh"];
 _control lnbAddColumn 0;
 _control lnbAddColumn linearConversion[0, _lw, UI_GRID_W * 2, 0, 1];
-_control ctrlAddEventHandler["LBDblClick", { call FUNC(tabletTargetsOnContactDblClick) }];
+_control ctrlAddEventHandler["LBDblClick", LINKFUNC(tabletTargetsOnContactDblClick)];
 _tabHost set["ctlContacts", _control];
 
 _mapPosition = [0,0];

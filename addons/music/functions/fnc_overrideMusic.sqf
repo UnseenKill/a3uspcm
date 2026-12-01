@@ -23,9 +23,7 @@ Author:
 TRACE_1(QFUNC(overrideMusic),_this);
 
 GVAR(A3A_fnc_music) = A3A_fnc_music;
-A3A_fnc_music = {
-    call FUNC(music);
-};
+A3A_fnc_music = LINKFUNC(music);
 
 addMusicEventHandler["MusicStop", {
     TRACE_2(QFUNC(MusicStop),_this,musicON);

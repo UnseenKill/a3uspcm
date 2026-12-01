@@ -57,7 +57,7 @@ try {
     } else {
         _list lnbDeleteRow _index;
         _list lnbSetCurSelRow _index;
-        [{ call FUNC(updateItemCount) }, [_list, _index]] call CBA_fnc_execNextFrame;
+        [LINKFUNC(updateItemCount), [_list, _index]] call CBA_fnc_execNextFrame;
     };
 
     [] call FUNC(updateUiFromSelection);

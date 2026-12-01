@@ -33,7 +33,7 @@ if !GVAR(allowPersistentMarkers) exitWith {};
     [],
     QPATHTOEF(assets,ui\loadout-discard.paa),
     { true },
-    { call FUNC(eraseMarkers) },
+    LINKFUNC(eraseMarkers),
     false
 ] call CBA_fnc_addItemContextMenuOption;
 

@@ -111,8 +111,6 @@ _control setVariable[QGVAR(timerIndex), _index];
 _control setVariable[QGVAR(groupControl), _groupControl];
 _control setVariable[QGVAR(groupConfig), _groupConfig];
 _control ctrlSetText localize([LSTRING(CMI_IDC_CM_INJECT_STOPWATCHES_START), LSTRING(CMI_IDC_CM_INJECT_STOPWATCHES_STOP)] select (_timer isNotEqualTo false));
-_control ctrlAddEventHandler["ButtonClick", {
-    call FUNC(commanderMenuStopWatchToggle);
-}];
+_control ctrlAddEventHandler["ButtonClick", LINKFUNC(commanderMenuStopWatchToggle)];
 
 nil;

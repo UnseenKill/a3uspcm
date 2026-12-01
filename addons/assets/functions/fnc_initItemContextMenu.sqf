@@ -27,7 +27,7 @@ TRACE_1(QFUNC(initItemContextMenu),_this);
     [],
     "",
     { true },
-    { call FUNC(decryptKeysRead) },
+    LINKFUNC(decryptKeysRead),
     true
 ] call CBA_fnc_addItemContextMenuOption;
 
@@ -38,7 +38,7 @@ TRACE_1(QFUNC(initItemContextMenu),_this);
     [],
     "",
     [{ true }, { (_this select 2) isEqualTo QGVAR(DecryptKeyRefuse) }],
-    { call FUNC(decryptRefuseRead) },
+    LINKFUNC(decryptRefuseRead),
     true
 ] call CBA_fnc_addItemContextMenuOption;
 
