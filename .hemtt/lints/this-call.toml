@@ -5,4 +5,4 @@ help = "Reduce `_this call foo` to `call foo`"
 label = "_this is redundant"
 
 [sqf.file]
-patterns = ["(?i)_this[ \t]+call"]
+patterns = ["(?ix) \\b _this \\s+ call \\b"]
