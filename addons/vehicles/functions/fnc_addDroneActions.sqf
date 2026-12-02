@@ -35,7 +35,7 @@ _vehicle setVariable[QGVAR(addedDroneActions), true];
 if (_vehicle isKindOf "Air") then {
     private _action = [
         QGVAR(droneAlignBody), LLSTRING(Drone_AlignBodyText), "",
-        { call FUNC(droneAlignBody) },
+        LINKFUNC(droneAlignBody),
         { !(isTouchingGround(_this select 0)) && {(ACE_controlledUAV select 2) isEqualTo [0]} }
     ] call ace_interact_menu_fnc_createAction;
 

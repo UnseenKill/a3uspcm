@@ -133,18 +133,14 @@ _display getVariable QGVAR(eventHandlers) set[CBA_EVENT_LOCATION_SELECTED, [CBA_
 
 // Map
 _control = _display displayCtrl IDC_RSCA3USPCMGARRISONMANAGERDIALOG_MAPCONTROL;
-_control ctrlAddEventHandler["MouseButtonUp", {
-    call FUNC(onMapButtonUp);
-}];
+_control ctrlAddEventHandler["MouseButtonUp", LINKFUNC(onMapButtonUp)];
 
 // Recruit list
 _control = _display displayCtrl IDC_RSCA3USPCMGARRISONMANAGERDIALOG_LISTRECRUITTYPES;
 _control lnbAddColumn 0.1;
 _control ctrlEnable false;
 _control ctrlSetFontHeight 0.03;
-_control ctrlAddEventHandler["LBDblClick", {
-    call FUNC(doRecruit);
-}];
+_control ctrlAddEventHandler["LBDblClick", LINKFUNC(doRecruit)];
 _control ctrlAddEventHandler["KeyUp", {
     params[["_control",controlNull,[controlNull]],["_key",0,[0]]];
 
@@ -161,9 +157,7 @@ GVAR(lbColumns) select { _x select 2 isNotEqualTo "" } apply {
 // Recruit button
 _control = _display displayCtrl IDC_RSCA3USPCMGARRISONMANAGERDIALOG_BTNRECRUIT;
 _control ctrlEnable false;
-_control ctrlAddEventHandler["ButtonClick", {
-    call FUNC(doRecruit);
-}];
+_control ctrlAddEventHandler["ButtonClick", LINKFUNC(doRecruit)];
 
 // Update list
 [] call FUNC(updateList);

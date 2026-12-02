@@ -78,8 +78,6 @@ if (!_ready) exitWith {
 
 [_unit, LLSTRING(Resupply_UAVPilot_AnnounceVehicleReady_Text)] call FUNC(resupplyPilotAnnounce);
 
-[{
-    call FUNC(resupplyAirVehicle);
-}, [_vehicle, _unit], GVAR(resupplyDelay)] call CBA_fnc_waitAndExecute;
+[LINKFUNC(resupplyAirVehicle), [_vehicle, _unit], GVAR(resupplyDelay)] call CBA_fnc_waitAndExecute;
 
 nil;

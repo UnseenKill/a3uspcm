@@ -28,7 +28,7 @@ if !assert(!isNull _beacon) exitWith {};
 
 _beacon addAction[
     LLSTRING(ActionActivateText),
-    { call FUNC(activateBeacon) },
+    LINKFUNC(activateBeacon),
     [],
     -20,    // priority
     false,  // show in 3D
@@ -40,7 +40,7 @@ _beacon addAction[
 
 _beacon addAction[
     LLSTRING(ActionDeactivateText),
-    { call FUNC(deactivateBeacon) },
+    LINKFUNC(deactivateBeacon),
     [],
     -20,    // priority
     false,  // show in 3D
@@ -52,7 +52,7 @@ _beacon addAction[
 
 _beacon addAction[
     LLSTRING(ActionBeaconPackText),
-    { call FUNC(packBeacon) },
+    LINKFUNC(packBeacon),
     [],
     -20,    // priority
     false,  // show in 3D

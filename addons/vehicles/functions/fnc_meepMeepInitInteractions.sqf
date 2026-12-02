@@ -28,7 +28,7 @@ if !assert(!isNull _object) exitWith {};
 
 private _actionId = _object addAction[
     LLSTRING(MeepMeep_Action_DisplayName),
-    { call FUNC(meepMeepDoAction) }, nil, 6,
+    LINKFUNC(meepMeepDoAction), nil, 6,
     true, true, "",
     QUOTE([ARR_2(_originalTarget,_this)] call FUNC(meepMeepCanDoAction))
 ];

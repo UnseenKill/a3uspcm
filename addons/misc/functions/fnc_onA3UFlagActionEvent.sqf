@@ -46,7 +46,7 @@ if (hideEnemyMarkers && { _type isEqualTo "take" }) exitWith {
         _object setVariable[QGVAR(marker), _marker];
         _object addAction[
             LLSTRING(FlagAction_Reveal_Text),
-            { call FUNC(revealLocation) },
+            LINKFUNC(revealLocation),
             nil, 5.5, false, true, "",
             QUOTE((isNull objectParent _this) && { !isNil { _originalTarget getVariable QQGVAR(marker) } }),
             4

@@ -31,7 +31,7 @@ getArray(configOf _vehicle >> QGVAR(magazines)) apply {
 
     _vehicle addAction[
         format[localize "STR_ACE_CSW_loadX", getText(_config >> "displayName")],
-        { call FUNC(rsg60ReloadUserAction) },
+        LINKFUNC(rsg60ReloadUserAction),
         [_fakeMagazine, _realMagazine, getNumber(_config >> "count"), getText(_config >> "displayName"), getNumber(configOf _vehicle >> "ace_csw" >> "ammoLoadTime")],
         1.5,
         false,
@@ -44,7 +44,7 @@ getArray(configOf _vehicle >> QGVAR(magazines)) apply {
 
 _vehicle addAction[
     LLSTRING(RSG60_DumpAllAmmo),
-    { call FUNC(rsg60DumpAllAmmo) },
+    LINKFUNC(rsg60DumpAllAmmo),
     [],
     1.45,
     false,

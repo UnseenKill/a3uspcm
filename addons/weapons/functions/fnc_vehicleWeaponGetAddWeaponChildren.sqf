@@ -62,7 +62,7 @@ _list apply {
             format["%1_%2", QUOTE(ADDON), _className],
             _displayName,
             "",
-            { [{ call FUNC(vehicleWeaponAdd) }, _this] call CBA_fnc_execNextFrame },
+            { [LINKFUNC(vehicleWeaponAdd), _this] call CBA_fnc_execNextFrame },
             { true }
         ] call ace_interact_menu_fnc_createAction,
         [],

@@ -59,9 +59,7 @@ private _parentPath = [[
     QGVAR(zenMenu_FindGWH),
     LLSTRING(ModuleFindGWH_DisplayName),
     "",
-    {
-        call FUNC(findGWH);
-    },
+    LINKFUNC(findGWH),
     {
         [] isNotEqualTo TEST_NOCIGS_IN_GWH(_this select 0);
     }
@@ -71,9 +69,7 @@ private _parentPath = [[
     QGVAR(zenMenu_TeleportGroup),
     LLSTRING(ModuleTeleportGroup_DisplayName),
     "",
-    {
-        call FUNC(teleportGroup);
-    },
+    LINKFUNC(teleportGroup),
     { true }
 ] call zen_context_menu_fnc_createAction, _parentPath, 0] call zen_context_menu_fnc_addAction;
 
@@ -81,9 +77,7 @@ private _parentPath = [[
     QGVAR(zenMenu_BlowupMines),
     LLSTRING(ModuleBlowupMines_DisplayName),
     "",
-    {
-        call FUNC(blowUpMines);
-    },
+    LINKFUNC(blowUpMines),
     { 
         nearestMines[_this select 0, ["MineBase"], 300, false, true] select { alive _x } isNotEqualTo [];
     }
@@ -106,12 +100,8 @@ private _parentPath = [[
     QGVAR(zenMenu_GarageVehicles),
     LLSTRING(ModuleGarageVehicles_DisplayName),
     "",
-    {
-        call FUNC(garageVehicles);
-    },
-    {
-        call FUNC(canGarageVehicles);
-    }
+    LINKFUNC(garageVehicles),
+    LINKFUNC(canGarageVehicles)
 ] call zen_context_menu_fnc_createAction, _parentPath, 0] call zen_context_menu_fnc_addAction;
 
 [[

@@ -4,7 +4,7 @@ GVAR(revealCone) = 45;
 GVAR(revealDuration) = 5;
 GVAR(revealRadius) = 250;
 
-[CBA_EVENT_A3U_FLAGACTION, { call FUNC(onA3UFlagActionEvent) }] call CBA_fnc_addEventHandler;
+[CBA_EVENT_A3U_FLAGACTION, LINKFUNC(onA3UFlagActionEvent)] call CBA_fnc_addEventHandler;
 [] spawn FUNC(overrideFlagActionSQF);
 
 [{
@@ -15,7 +15,7 @@ GVAR(revealRadius) = 250;
     if GVAR(addAceTrenchesToBuildings) then {
         [
             "ace_trenches_finished",
-            { call FUNC(onAceTrenchesFinished) }
+            LINKFUNC(onAceTrenchesFinished)
         ] call CBA_fnc_addEventHandler;
     };
 }] call FUNCMAIN(utilOnA3UClientInitDone);
@@ -28,7 +28,7 @@ GVAR(revealRadius) = 250;
         QGVAR(SquashSnake),
         LLSTRING(SquashSnake),
         "",
-        { call FUNC(squashSnake) },
+        LINKFUNC(squashSnake),
         { alive _target }
     ] call ace_interact_menu_fnc_createAction,
     true
@@ -41,7 +41,7 @@ GVAR(revealRadius) = 250;
     [],
     "",
     { true },
-    { call FUNC(wearClothes) },
+    LINKFUNC(wearClothes),
     true
 ] call CBA_fnc_addItemContextMenuOption;
 

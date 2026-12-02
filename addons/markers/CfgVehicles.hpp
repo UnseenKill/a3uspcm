@@ -14,7 +14,7 @@ class CfgVehicles {
 
             class GVAR(DrawSpawnRadius): GVAR(EraseMarkers) {
                 displayName = CSTRING(DrawSpawnRadius);
-                condition = QUOTE((customWaypointPosition isNotEqualTo []) && {call FUNC(canEraseMarkers)});
+                condition = QUOTE((customWaypointPosition isNotEqualTo []) && LINKFUNC(canEraseMarkers));
                 statement = QUOTE(call FUNC(drawSpawnRadius));
                 icon = "";
             };

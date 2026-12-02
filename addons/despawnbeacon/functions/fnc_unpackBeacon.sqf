@@ -42,7 +42,7 @@ if !EGVAR(main,AceHaveAddon) exitWith {
 
     [[_player]] spawn {
         uiSleep 1.5;
-        _this call UNPACK();
+        call UNPACK();
     };
 };
 

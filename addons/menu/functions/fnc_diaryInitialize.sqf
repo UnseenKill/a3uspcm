@@ -41,7 +41,7 @@ _entries apply {
         GVAR(DiaryEntries) set[_name, _record];
 
         if isText(_x >> "initCallback") then {
-            private _callback = compile format["_this call %1", getText(_x >> "initCallback")];
+            private _callback = compile getText(_x >> "initCallback");
             [player, _record, _x] call _callback;
         };
     };

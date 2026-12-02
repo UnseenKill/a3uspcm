@@ -13,7 +13,7 @@ class Extended_PreInit_EventHandlers {
 class Extended_InitPost_EventHandlers {
     class ReammoBox_F {
         class ADDON {
-            clientInit = QUOTE(ADDON && { call FUNC(addVanillaSellInteraction) });
+            clientInit = QUOTE(ADDON && LINKFUNC(addVanillaSellInteraction));
         };
     };
 };

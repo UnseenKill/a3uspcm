@@ -33,10 +33,8 @@ if (isNull gunner _vehicle) exitWith {};
 
 private _turret = assignedVehicleRole gunner _vehicle select 1;
 private _magazines = magazinesAllTurrets _vehicle select { _x select 1 isEqualTo _turret };
-private _weapons = _vehicle weaponsTurret _turret;
 
 TRACE_1(QFUNC(reloadCheck),_magazines);
-TRACE_1(QFUNC(reloadCheck),_weapons);
 
 _magazines apply {
     _x params["_magazine","_turret","_count"];
