@@ -6,6 +6,7 @@ Description:
     Load additional buildable objects
 
 Parameters:
+    0: _saveData - hashmap with custom modules' save data <HASHMAP>
 
 Optional:
 
@@ -19,6 +20,10 @@ Author:
 ---------------------------------------------------------------------------- */
 TRACE_1(QFUNC(loadAdditionalBuildables),_this);
 
+if !assert(params[
+    ["_saveData", nil, [createHashMap]]
+]) exitWith {};
+
 if isNil(QGVAR(AdditionalBuildables)) then {
     LOG("loading additional buildable objects");
 
@@ -28,7 +33,7 @@ if isNil(QGVAR(AdditionalBuildables)) then {
         GVAR(AdditionalBuildables) = [];
     };
 
-    [QGVAR(AdditionalBuildables)] call A3A_fnc_getStatVariable;
+    GVAR(AdditionalBuildables) = _saveData get QGVAR(AdditionalBuildables);
     
     if ((isNil QGVAR(AdditionalBuildables)) || { !(GVAR(AdditionalBuildables) isEqualType []) }) then {
         LOG("No saved additional buildables found, initializing empty array");
