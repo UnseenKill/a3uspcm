@@ -14,7 +14,9 @@
         LOG("no stored markers found in save data");
         GVAR(storedMarkers) = createHashMap;
     } else {
-        GVAR(storedMarkers) = _saveData get QGVAR(storedMarkers);
+        // We're transforming the stored markers hashmap into an array with
+        // custom keys below, so we're also not pulling a hashmap from save data.
+        GVAR(storedMarkers) = createHashMapFromArray(_saveData get QGVAR(storedMarkers));
     };
 
     GVAR(storedMarkers) apply { TRACE_2(CBA_EVENT_SERVER_GAME_LOAD,_x,_y) };
