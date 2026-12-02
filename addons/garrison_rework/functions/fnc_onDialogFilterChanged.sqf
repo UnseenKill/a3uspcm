@@ -39,15 +39,12 @@ if (isNil { _parent getVariable QGVAR(pendingFilters) }) then {
 };
 
 private _filters = _parent getVariable QGVAR(pendingFilters);
-private _before = +_filters;
 
 if (_selectionIndex isEqualTo 0) then {
     _filters = _filters - [_thisFilter];
 } else {
     _filters pushBackUnique _thisFilter;
 };
-
-TRACE_6("A",_control,_parent,_selectionIndex,_thisFilter,_before,_filters);
 
 _parent setVariable[QGVAR(pendingFilters), _filters];
 

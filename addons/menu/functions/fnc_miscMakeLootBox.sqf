@@ -44,9 +44,7 @@ TRACE_1(QFUNCMAIN(miscMakeLootBox),_this);
         playSound "A3AP_UiSuccess";
     },
     [],
-    {
-        call FUNCMAIN(miscSpawnLootBox);
-    }
+    LINKFUNCMAIN(miscSpawnLootBox)
 ] call FUNCMAIN(utilCursorTargetAction);
 
 nil;

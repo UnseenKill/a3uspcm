@@ -44,7 +44,7 @@ if !EGVAR(main,AceHaveAddon) exitWith {
 
     [[_beacon, _player]] spawn {
         uiSleep 5;
-        _this call PACKUP();
+        call PACKUP();
     };
 };
 

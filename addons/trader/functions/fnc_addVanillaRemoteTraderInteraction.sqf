@@ -30,7 +30,7 @@ if EGVAR(main,AceHaveAddon) exitWith {};
 
 _object addAction[
     LLSTRING(MenuRemoteTrader),
-    { call FUNC(runRemoteTraderMenu) },
+    LINKFUNC(runRemoteTraderMenu),
     nil, 1.5, true, true, "",
     QUOTE([ARR_2(_target,_this)] call FUNC(canUseRemoteTraderMenu)),
     4

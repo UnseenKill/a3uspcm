@@ -60,25 +60,19 @@ _control ctrlAddEventHandler["KeyUp", {
 
 _control = _display displayCtrl IDC_RSCA3USPCMSTORESELLDIALOG_BTNSELL;
 _control ctrlEnable false;
-_control ctrlAddEventHandler["ButtonClick", {
-    call FUNC(onSellItemClick);
-}];
+_control ctrlAddEventHandler["ButtonClick", LINKFUNC(onSellItemClick)];
 
 // Sell all button
 
 _control = _display displayCtrl IDC_RSCA3USPCMSTORESELLDIALOG_BTNSELLALL;
 _control ctrlEnable false;
-_control ctrlAddEventHandler["ButtonClick", {
-    call FUNC(onSellAllClick);
-}];
+_control ctrlAddEventHandler["ButtonClick", LINKFUNC(onSellAllClick)];
 
 // Protect button
 
 _control = _display displayCtrl IDC_RSCA3USPCMSTORESELLDIALOG_BTNPROTECT;
 _control ctrlEnable false;
-_control ctrlAddEventHandler["ButtonClick", {
-    call FUNC(onProtectItemClick);
-}];
+_control ctrlAddEventHandler["ButtonClick", LINKFUNC(onProtectItemClick)];
 
 // Filter list
 
@@ -106,9 +100,7 @@ _control lnbAddColumn 0.23;
 _control lnbAddColumn 0.27;
 _control lnbAddColumn 0.87;
 
-_control ctrlAddEventHandler["LBDblClick", {
-    call FUNC(updateItemCount);
-}];
+_control ctrlAddEventHandler["LBDblClick", LINKFUNC(updateItemCount)];
 
 _control ctrlAddEventHandler["LBSelChanged", {
     params[["_control",controlNull,[controlNull]], ["_index",0,[0]]];

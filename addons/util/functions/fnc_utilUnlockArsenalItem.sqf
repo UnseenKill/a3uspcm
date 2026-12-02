@@ -60,8 +60,7 @@ _classNames apply {
         if !_unlock then {
             [LSTRING(ArsenalItemNotDiscarded), ""] select _silent;
         } else {
-            private _result = [_className] call A3A_fnc_unlockEquipment;
-            TRACE_1(QFUNCMAIN(utilUnlockArsenalItem),_result);
+            [_className] call A3A_fnc_unlockEquipment;
             LSTRING(ArsenalItemUnlocked);
         };
     };

@@ -30,7 +30,7 @@ if (getNumber(configOf _vehicle >> QGVAR(slingLoadAdjust)) isEqualTo 0) exitWith
     TRACE_1(QFUNC(initSlingloadAdjust),_vehicle);
 };
 
-_vehicle addEventHandler["RopeAttach", { call FUNC(onSlingAdjustRopeAttach) }];
-_vehicle addEventHandler["RopeBreak", { call FUNC(onSlingAdjustRopeDetach) }];
+_vehicle addEventHandler["RopeAttach", LINKFUNC(onSlingAdjustRopeAttach)];
+_vehicle addEventHandler["RopeBreak", LINKFUNC(onSlingAdjustRopeDetach)];
 
 nil;

@@ -10,7 +10,7 @@ if EGVAR(menu,autoReinstateWakeUp) then {
     }] call CBA_fnc_addEventHandler;
 };
 
-["ace_unconscious", { call FUNC(onAceMedicalUnconscious) }] call CBA_fnc_addEventHandler;
+["ace_unconscious", LINKFUNC(onAceMedicalUnconscious)] call CBA_fnc_addEventHandler;
 ["ace_medical_treatment_bandaged", {
     TRACE_1(QFUNC(onBandaged),_this);
     params["_medic","_patient"];

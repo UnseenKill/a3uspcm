@@ -21,9 +21,9 @@ Author:
 TRACE_1(QFUNC(initVanillaInteractions),_this);
 
 if !(EGVAR(main,AceHaveAddon)) then {
-    ["Air", "init", { call FUNC(resupplyInitInteractions) }] call CBA_fnc_addClassEventHandler;
+    ["Air", "init", LINKFUNC(resupplyInitInteractions)] call CBA_fnc_addClassEventHandler;
 };
 
-["LandVehicle", "init", { call FUNC(meepMeepInitInteractions) }] call CBA_fnc_addClassEventHandler;
+["LandVehicle", "init", LINKFUNC(meepMeepInitInteractions)] call CBA_fnc_addClassEventHandler;
 
 nil;

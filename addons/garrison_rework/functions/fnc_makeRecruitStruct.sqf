@@ -32,5 +32,5 @@ createHashMapFromArray(_control getVariable QGVAR(garrisonInfo) apply {
     private _unitType = _x;
     private _info = _y;
 
-    [_unitType, (_y get "unitCount") - (_y get "unitCountOriginal")];
+    [_unitType, (_info get "unitCount") - (_info get "unitCountOriginal")];
 });

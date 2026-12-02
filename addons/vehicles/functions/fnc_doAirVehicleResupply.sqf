@@ -34,7 +34,7 @@ _target setVariable[QGVAR(willResupply), true, true];
 private _group = group driver _target;
 
 _group removeAllEventHandlers "WaypointComplete";
-_group addEventHandler["WaypointComplete", { call FUNC(resupplyOnWaypointComplete) }];
+_group addEventHandler["WaypointComplete", LINKFUNC(resupplyOnWaypointComplete)];
 
 [leader _group, LLSTRING(Resupply_UAVPilot_AnnounceResupply_Text)] call FUNC(resupplyPilotAnnounce);
 

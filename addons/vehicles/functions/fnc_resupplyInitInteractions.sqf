@@ -28,7 +28,7 @@ if !assert(!isNull _object) exitWith {};
 
 private _actionId = _object addAction[
     LLSTRING(AirVehicleResupply_Action_DisplayName),
-    { call FUNC(doAirVehicleResupply) }, nil, 6,
+    LINKFUNC(doAirVehicleResupply), nil, 6,
     true, true, "",
     QUOTE([ARR_2(_originalTarget,_this)] call FUNC(canAirVehicleResupply))
 ];
