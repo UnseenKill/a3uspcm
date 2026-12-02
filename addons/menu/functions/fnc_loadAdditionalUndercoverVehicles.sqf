@@ -6,6 +6,7 @@ Description:
     Loads additional undercover vehicles from the save file.
 
 Parameters:
+    0: _saveData - hashmap with custom modules' save data <HASHMAP>
 
 Optional:
 
@@ -19,10 +20,14 @@ Author:
 ---------------------------------------------------------------------------- */
 TRACE_1(QFUNC(loadAdditionalUndercoverVehicles),_this);
 
+if !assert(params[
+    ["_saveData", nil, [createHashMap]]
+]) exitWith {};
+
 if isNil(QGVAR(AdditionalUndercoverVehicles)) then {
     LOG("loading additional vehicles");
 
-    [QGVAR(AdditionalUndercoverVehicles)] call A3A_fnc_getStatVariable;
+    GVAR(AdditionalUndercoverVehicles) = _saveData get QGVAR(AdditionalUndercoverVehicles);
     
     if ((isNil QGVAR(AdditionalUndercoverVehicles)) || { !(GVAR(AdditionalUndercoverVehicles) isEqualType []) }) then {
         LOG("No saved additional undercover vehicles found, initializing empty array");

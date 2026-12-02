@@ -6,6 +6,7 @@ Description:
     Restore changed markers
 
 Parameters:
+    0: _saveData - hashmap with custom modules' save data <HASHMAP>
 
 Optional:
 
@@ -17,13 +18,16 @@ Returns:
 Author:
     goreSplatter
 ---------------------------------------------------------------------------- */
-#pragma hemtt ignore_variables ["A3USPCM_menu_MarkerSizes"]
 TRACE_1(QFUNC(loadMarkerSizes),_this);
+
+if !assert(params[
+    ["_saveData", nil, [createHashMap]]
+]) exitWith {};
 
 if isNil(QGVAR(MarkerSizes)) then {
     LOG("loading changed markers");
 
-    [QGVAR(MarkerSizes)] call A3A_fnc_getStatVariable;
+    GVAR(MarkerSizes) = _saveData get QGVAR(MarkerSizes);
     
     if ((isNil QGVAR(MarkerSizes)) || { !(GVAR(MarkerSizes) isEqualType []) }) then {
         LOG("No saved markers found, initializing empty array");

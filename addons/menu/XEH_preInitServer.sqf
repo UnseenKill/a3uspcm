@@ -1,20 +1,7 @@
 #include "script_component.hpp"
 
-/*
-GVAR(AdditionalBuildables) = nil;
-GVAR(AdditionalStatics) = nil;
-GVAR(AdditionalUndercoverVehicles) = nil;
-GVAR(AdditionalVehicles) = nil;
-GVAR(MarkerSizes) = nil;
-*/
-
-[{
-    [] call FUNC(loadAdditionalBuildables);
-    [] call FUNC(loadAdditionalStatics);
-    [] call FUNC(loadAdditionalUndercoverVehicles);
-    [] call FUNC(loadAdditionalVehicles);
-    [] call FUNC(loadMarkerSizes);
-}] call FUNCMAIN(utilOnA3UServerInitDone);
+#include "\x\A3A\addons\core\Includes\script_macros_defines.hpp"
+#include "\x\A3A\addons\core\Includes\cba_events.hpp"
 
 [CBA_EVENT_MENU_SYNCGVAR, {
     if !assert(params[
@@ -49,42 +36,39 @@ GVAR(MarkerSizes) = nil;
     };
 }] call CBA_fnc_addEventHandler;
 
-[CBA_EVENT_SERVER_SAVEGAME_BEFORE, {
+[CBA_EVENT_SERVER_GAME_LOAD, {
+    call FUNC(loadAdditionalBuildables);
+    call FUNC(loadAdditionalStatics);
+    call FUNC(loadAdditionalUndercoverVehicles);
+    call FUNC(loadAdditionalVehicles);
+    call FUNC(loadMarkerSizes);
+}] call CBA_fnc_addEventHandler;
+
+[CBA_EVENT_SERVER_GAME_SAVE, {
+    if !assert(params[
+        ["_saveData", nil, [createHashMap]]
+    ]) exitWith {};
+
     LOG("saving game variables");
 
     if (!isNil QGVAR(AdditionalBuildables) && { GVAR(AdditionalBuildables) isEqualType [] }) then {
-        [QGVAR(AdditionalBuildables), +GVAR(AdditionalBuildables)] call A3A_fnc_setStatVariable;
+        _saveData set[QGVAR(AdditionalBuildables), +GVAR(AdditionalBuildables)];
     };
 
     if (!isNil QGVAR(AdditionalStatics) && { GVAR(AdditionalStatics) isEqualType [] }) then {
-        [QGVAR(AdditionalStatics), +GVAR(AdditionalStatics)] call A3A_fnc_setStatVariable;
+        _saveData set[QGVAR(AdditionalStatics), +GVAR(AdditionalStatics)];
     };
 
     if (!isNil QGVAR(AdditionalUndercoverVehicles) && { GVAR(AdditionalUndercoverVehicles) isEqualType [] }) then {
-        [QGVAR(AdditionalUndercoverVehicles), +GVAR(AdditionalUndercoverVehicles)] call A3A_fnc_setStatVariable;
+        _saveData set[QGVAR(AdditionalUndercoverVehicles), +GVAR(AdditionalUndercoverVehicles)];
     };
 
     if (!isNil QGVAR(AdditionalVehicles) && { GVAR(AdditionalVehicles) isEqualType [] }) then {
-        [QGVAR(AdditionalVehicles), +GVAR(AdditionalVehicles)] call A3A_fnc_setStatVariable;
+        _saveData set[QGVAR(AdditionalVehicles), +GVAR(AdditionalVehicles)];
     };
 
     if (!isNil QGVAR(MarkerSizes) && { GVAR(MarkerSizes) isEqualType createHashMap }) then {
-        [QGVAR(MarkerSizes), +GVAR(MarkerSizes)] call A3A_fnc_setStatVariable;
-    };
-
-    // We accept a client/server "scope-break" here. If LAN hosted, this works
-    // just fine since `A3USPCM_menu_fnc_timerSave` is called on the "server".
-    if (!isNil QGVAR(Timers)) then {
-        [QGVAR(Timers), GVAR(Timers) apply {
-            if (_x isEqualType false) then {
-                _x;
-            } else {
-                ASSUME_VARIABLE_TYPE(_x,createHashMap);
-                private _data = +_x;
-                _data set["handle", false];
-                _data;
-            };
-        }] call A3A_fnc_setStatVariable;
+        _saveData set[QGVAR(MarkerSizes), +GVAR(MarkerSizes)];
     };
 }] call CBA_fnc_addEventHandler;
 
