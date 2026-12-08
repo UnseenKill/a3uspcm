@@ -200,7 +200,7 @@ class PREFIX {
                         class SetReference: ItemBase {
                             itemName = CSTRING(Menu_Security_Item_Settings_Reference_DisplayName);
                             assignedKey[] = {DIK_9};
-                            expression = QUOTE([QUOTE(CBA_EVENT_SETTINGS_SET_SECURITY_REFERENCE)] call CBA_fnc_localEvent);
+                            expression = QUOTE([ARR_2(QUOTE(CBA_EVENT_SETTINGS_SET_SECURITY_REFERENCE),[RETNIL(_pos)])] call CBA_fnc_localEvent);
                             updateAfterExecution = 1;
                             isActive = QUOTE((1 - NotEmpty) * (CursorOnVehicleCanGetIn + CursorOnGround));
                         };
