@@ -324,6 +324,7 @@ class GVAR(Config) {
                 text = CSTRING(Recruitment_LaunchAGMText);
                 action = QFUNCMAIN(recruitLaunchAGM);
                 collapseDiary = 1;
+                condition = QUOTE(!isNil QQUOTE(DOUBLES(PREFIX,garrison)) && { DOUBLES(PREFIX,garrison) });
             };
 
             class RenameHC {

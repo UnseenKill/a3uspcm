@@ -7,6 +7,7 @@ class CfgPatches {
         weapons[] = {};
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {"a3uspcm_util", "a3uspcm_util_ui_builder"};
+        skipWhenAnyAddonPresent[] = {"a3a_ultimate_garrison_manager"};
         author = "$STR_A3USPCM_Author";
         authors[] = {"goreSplatter"};
         url = "$STR_A3USPCM_URL";
