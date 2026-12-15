@@ -6,7 +6,7 @@ class CfgPatches {
         units[] = {QGVAR(I_UAV_01_F)};
         weapons[] = {QGVAR(PackedBeacon)};
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"a3uspcm_assets","a3uspcm_util"};
+        requiredAddons[] = {"A3USPCM_assets","A3USPCM_util"};
         author = "$STR_A3USPCM_Author";
         authors[] = {"goreSplatter"};
         url = "$STR_A3USPCM_URL";

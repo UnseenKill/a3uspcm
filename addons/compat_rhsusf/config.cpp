@@ -7,7 +7,7 @@ class CfgPatches {
         units[] = {};
         weapons[] = {};
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"a3uspcm_main","a3uspcm_store","rhsusf_main","rhsusf_ch53","rhsusf_stryker"};
+        requiredAddons[] = {"A3USPCM_main","A3USPCM_store","rhsusf_main","rhsusf_ch53","rhsusf_stryker"};
         skipWhenMissingDependencies = 1;
         author = "$STR_A3USPCM_Author";
         authors[] = {"goreSplatter"};

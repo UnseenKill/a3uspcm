@@ -30,7 +30,7 @@ class CfgPatches {
             QGVAR(DecryptKeyRefuseReread)
         };
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"a3uspcm_main"};
+        requiredAddons[] = {"A3USPCM_main"};
         author = "$STR_A3USPCM_Author";
         authors[] = {"goreSplatter"};
         url = "$STR_A3USPCM_URL";
