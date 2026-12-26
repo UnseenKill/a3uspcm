@@ -122,7 +122,7 @@ _lootCrate attachTo [_para, [0, 0, -1.2]];
 		||
 		{ isNull _para }
 		||
-		{ (count (lineIntersectsWith [getPosASL _obj, (getPosASL _obj) vectorAdd [0, 0, -0.5], _obj, _para])) > 0 }
+		{ lineIntersectsWith[getPosASL _obj, getPosASL _obj vectorAdd[0, 0, -0.5], _obj, _para] isNotEqualTo [] }
 	};
 
 	_para disableCollisionWith _obj;
@@ -151,7 +151,7 @@ waitUntil { sleep 2; (currentWaypoint group _heli == 5) or (time > _timeOut) or 
 
 if !(canMove _heli) then { sleep 600 };
 deleteVehicle _heli;
-{deleteVehicle _x} forEach _heliCrew;
+deleteVehicle _heliCrew;
 deleteGroup _groupHeli;
 
 nil;

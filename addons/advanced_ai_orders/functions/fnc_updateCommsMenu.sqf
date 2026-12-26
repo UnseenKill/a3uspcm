@@ -38,7 +38,7 @@ private _buildMenu = {
         ["_config", nil, [configNull]],
         ["_prefix", nil, [""]],
         ["_path", nil, []]
-    ]) exitWith {};
+    ]) exitWith {[]};
     if !assert(!isNull _config) exitWith {[]};
 
     ((QUOTE(!isNull inheritsFrom _x) configClasses _config) apply {

@@ -47,10 +47,8 @@ TRACE_1(QFUNC(fixLandingLights),_this);
     constructionsToSave = constructionsToSave - _removeFromConstructions;
     publicVariable "constructionsToSave";
 
-    _removeFromConstructions apply {
-        TRACE_1(QFUNC(fixLandingLights),_x);
-        deleteVehicle _x;
-    };
+    TRACE_1(QFUNC(fixLandingLights),_removeFromConstructions);
+    deleteVehicle _removeFromConstructions;
 
     [{
         LOG_1("%1(): reaugmenting...",QFUNC(fixLandingLights));
