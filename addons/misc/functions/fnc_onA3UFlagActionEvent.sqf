@@ -26,7 +26,7 @@ if !assert(params[
     ["_object", nil, [objNull]],
     ["_type", nil, [""]]
 ]) exitWith {};
-if !assert(!isNull _object) exitWith {};
+if (isNull _object) exitWith {};
 
 // Add "reveal this location on map" action
 if (hideEnemyMarkers && { _type isEqualTo "take" }) exitWith {

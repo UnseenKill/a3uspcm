@@ -102,9 +102,7 @@ GVAR(Trader_MapSingleClickEH) = addMissionEventHandler["MapSingleClick", {
     if (!isNil "traderObjects") then {
         LOG("Deleting trader objects.");
 
-        {
-            deleteVehicle _x;
-        } forEach traderObjects;
+        deleteVehicle traderObjects;
         
         sleep 1.5;
 

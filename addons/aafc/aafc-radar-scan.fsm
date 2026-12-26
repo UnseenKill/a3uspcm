@@ -186,7 +186,7 @@ class FSM
                 {
                         name = "Loop";
                         itemno = 4;
-                        init = /*%FSM<STATEINIT""">*/"[""Loop: poiList=%1,poiScan=%2"", _poiList, _poiScan - diag_ticktime] call _TRACE;" \n
+                        init = /*%FSM<STATEINIT""">*/"[""Loop: poiList=%1,poiScan=%2"", _poiList, _poiScan - diag_tickTime] call _TRACE;" \n
                          "" \n
                          "private _nextDelay = 2;" \n
                          ""/*%FSM</STATEINIT""">*/;
