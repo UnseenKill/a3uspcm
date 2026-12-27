@@ -26,22 +26,26 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _unit) exitWith {};
 
-private _waitTime = _unit getVariable[QGVAR(intelWaitTime), 5 + random 10];
+private _waitTime = _unit getVariable[QGVAR(intelWaitTime), round(5 + random 10)];
 _unit setVariable[QGVAR(intelWaitTime), _waitTime];
 
+[_unit] spawn FUNC(cleanUpBelongings);
+[_unit, player] spawn FUNC(spawnBelongings);
+
+player setVariable[QGVAR(searchedSquadLeader), _unit];
 player setVariable[QGVAR(searchingIntel), true];
 player playMoveNow selectRandom["AinvPknlMstpSnonWnonDnon_medic_1","AinvPknlMstpSnonWnonDnon_medic0","AinvPknlMstpSnonWnonDnon_medic1","AinvPknlMstpSnonWnonDnon_medic2"];
 player setVariable[QGVAR(animDoneEH), player addEventHandler["AnimDone", {
-    params["_unit", "_anim"];
+    params["_player", "_anim"];
 
     TRACE_1("AnimDone",_this);
 
-    if !(_unit getVariable[QGVAR(searchingIntel), false]) then {
-        LOG_1("Stopping animations for %1",_unit);
-        _unit removeEventHandler[_thisEvent, _thisEventHandler];
+    if !(_player getVariable[QGVAR(searchingIntel), false]) then {
+        LOG_1("Stopping animations for %1",_player);
+        _player removeEventHandler[_thisEvent, _thisEventHandler];
     } else {
-        LOG_1("Repeating animations for %1",_unit);
-        _unit playMoveNow selectRandom["AinvPknlMstpSnonWnonDnon_medic_1","AinvPknlMstpSnonWnonDnon_medic0","AinvPknlMstpSnonWnonDnon_medic1","AinvPknlMstpSnonWnonDnon_medic2"];
+        LOG_1("Repeating animations for %1",_player);
+        _player playMoveNow selectRandom["AinvPknlMstpSnonWnonDnon_medic_1","AinvPknlMstpSnonWnonDnon_medic0","AinvPknlMstpSnonWnonDnon_medic1","AinvPknlMstpSnonWnonDnon_medic2"];
     };
 }]];
 

@@ -48,9 +48,10 @@ if !(_success) then {
 };
 
 // Reset animation handler
-_player setVariable[QGVAR(searchingIntel), nil];
 _player removeEventHandler["AnimDone", _player getVariable QGVAR(animDoneEH)];
 _player setVariable[QGVAR(animDoneEH), nil];
+_player setVariable[QGVAR(searchedSquadLeader), nil];
+_player setVariable[QGVAR(searchingIntel), nil];
 
 // Exit if aborted
 if !(_success) exitWith {
