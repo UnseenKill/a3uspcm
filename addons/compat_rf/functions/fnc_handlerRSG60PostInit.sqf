@@ -30,7 +30,7 @@ getArray(configOf _vehicle >> QGVAR(magazines)) apply {
     private _config = configFile >> "CfgMagazines" >> _fakeMagazine;
 
     _vehicle addAction[
-        format[localize "STR_ACE_CSW_loadX", getText(_config >> "displayName")],
+        format[localize "STR_ACE_CSW_actionLoad", getText(_config >> "displayName")],
         LINKFUNC(rsg60ReloadUserAction),
         [_fakeMagazine, _realMagazine, getNumber(_config >> "count"), getText(_config >> "displayName"), getNumber(configOf _vehicle >> "ace_csw" >> "ammoLoadTime")],
         1.5,
