@@ -32,7 +32,6 @@ _unit setVariable[QGVAR(intelWaitTime), _waitTime];
 [_unit] spawn FUNC(cleanUpBelongings);
 [_unit, player] spawn FUNC(spawnBelongings);
 
-player setVariable[QGVAR(searchedSquadLeader), _unit];
 player setVariable[QGVAR(searchingIntel), true];
 player playMoveNow selectRandom["AinvPknlMstpSnonWnonDnon_medic_1","AinvPknlMstpSnonWnonDnon_medic0","AinvPknlMstpSnonWnonDnon_medic1","AinvPknlMstpSnonWnonDnon_medic2"];
 player setVariable[QGVAR(animDoneEH), player addEventHandler["AnimDone", {
