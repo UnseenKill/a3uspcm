@@ -36,6 +36,6 @@ if (isNull _object || _type isNotEqualTo "Intel_Small") exitWith {
 
 LOG_3("%1(): overriding type ""%2"" for %3",QFUNC(onEventFlagActionBefore),_type,_object);
 
-call FUNC(overrideIntelSmall);
+call FUNC(overrideIntelSmallAction);
 
 true;

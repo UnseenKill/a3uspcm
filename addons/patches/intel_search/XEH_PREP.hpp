@@ -1,2 +1,3 @@
 PREP(onEventFlagActionBefore);
-PREP(overrideIntelSmall);
+PREP(overrideIntelSmallAction);
+PREP(searchIntelOnLeader);
