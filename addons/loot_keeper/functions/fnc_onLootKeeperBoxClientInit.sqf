@@ -36,8 +36,8 @@ private _actionId = _box addAction[
 
 _box setUserActionText[
     _actionId,
-    format["<img image=""\a3\ui_f\data\gui\cfg\communicationmenu\transport_ca.paa"" size=""1.6"" shadow=""2"" /> %1", LLSTRING(AssetLootKeeperBox_DisplayName)],
-    format["<img size=""2"" image=""\a3\ui_f\data\gui\cfg\communicationmenu\transport_ca.paa"" /> %1", LLSTRING(AssetLootKeeperBox_DisplayName)]
+    format["<img image=""\a3\ui_f\data\gui\cfg\communicationmenu\transport_ca.paa"" size=""1.6"" shadow=""2"" /> %1", LLSTRING(TransferAction_DisplayName)],
+    format["<img size=""2"" image=""\a3\ui_f\data\gui\cfg\communicationmenu\transport_ca.paa"" /> %1", LLSTRING(TransferAction_DisplayName)]
 ];
 
 nil;
