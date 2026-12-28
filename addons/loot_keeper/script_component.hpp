@@ -9,4 +9,5 @@
 #endif
 
 #include "\z\a3uspcm\addons\main\script_mod.hpp"
+#include "\x\A3A\addons\core\Includes\script_macros_defines.hpp"
 #include "\x\A3A\addons\core\Includes\cba_events.hpp"
