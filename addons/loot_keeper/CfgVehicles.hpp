@@ -5,8 +5,8 @@ class CfgVehicles {
         displayName = CSTRING(AssetLootKeeperBox_DisplayName);
         editorPreview = QPATHTOEF(assets,ui\assets-LootKeeperBox.jpg);
 
-        A3A_core_saveDataGetter = QUOTE(LINKFUNC(saveDataGetter));
-        A3A_core_saveDataSetter = QUOTE(LINKFUNC(saveDataSetter));
+        A3A_core_saveDataGetter = QUOTE(call FUNC(saveDataGetter));
+        A3A_core_saveDataSetter = QUOTE(call FUNC(saveDataSetter));
 
         hiddenSelections[] = {"Camo_1","Camo_2"};
         hiddenSelectionsTextures[] = {
