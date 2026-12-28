@@ -28,6 +28,6 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _box) exitWith {};
 
-/* ... */
+_box setVariable[QGVAR(uuid), _saveData get "uuid"];
 
 nil;

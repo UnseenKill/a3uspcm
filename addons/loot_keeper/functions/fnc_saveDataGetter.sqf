@@ -26,5 +26,6 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _box) exitWith {};
 
-/* ... */
-
+createHashMapFromArray[
+    ["uuid", _box getVariable QGVAR(uuid)]
+];

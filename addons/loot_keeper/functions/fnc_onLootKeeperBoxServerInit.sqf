@@ -29,4 +29,7 @@ if !assert(!isNull _box) exitWith {};
 
 GVAR(lootKeepers) pushBackUnique _box;
 
+// Initialize fresh UUID; will be overwritten by save data setter if available
+_box setVariable[QGVAR(uuid), [] call CBA_fnc_createUUID];
+
 nil;
