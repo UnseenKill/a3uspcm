@@ -16,7 +16,6 @@ class CfgVehicles {
             class ACE_MainActions: ACE_MainActions {
                 class GVAR(LootKeeperBox) {
                     displayName = CSTRING(TransferAction_DisplayName);
-                    condition = QUOTE(call FUNCMAIN(utilVehicleHasCargo));
                     statement = QUOTE(call FUNC(transferStart));
                     icon = "\a3\ui_f\data\gui\cfg\communicationmenu\transport_ca.paa";
                 };
