@@ -31,7 +31,7 @@ private _actionId = _box addAction[
     LLSTRING(AssetLootKeeperBox_DisplayName),
     LINKFUNC(transferStart),
     [], 10, true, true, "",
-    QUOTE(isNull objectParent _this), 8
+    QUOTE(isNull objectParent _this && simulationEnabled _originalTarget), 8
 ];
 
 _box setUserActionText[
