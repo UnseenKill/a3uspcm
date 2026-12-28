@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="A3USPCM">
     <Package name="Weapons">
+        <Key ID="STR_A3USPCM_Weapons_AssetHelmetSpecBWinter">
+            <English>Enhanced Combat Helmet (Winter)</English>
+            <German>Gefechtshelm (Winter, verbessert)</German>
+        </Key>
+        <Key ID="STR_A3USPCM_Weapons_AssetTitanWinterAA">
+            <English>Titan MPRL (Winter)</English>
+            <German>Titan MPRL (Winter)</German>
+        </Key>
+        <Key ID="STR_A3USPCM_Weapons_AssetTitanWinterAT">
+            <English>Titan MPRL Compact (Winter)</English>
+            <German>Titan MPRL Compact (Winter)</German>
+        </Key>
         <Key ID="STR_A3USPCM_Weapons_Component">
             <English>A3USPCM - Weapons Component</English>
             <German>A3USPCM - Weapons Komponente</German>

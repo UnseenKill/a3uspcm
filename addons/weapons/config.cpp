@@ -4,9 +4,13 @@ class CfgPatches {
     class ADDON {
         name = CSTRING(component);
         units[] = {};
-        weapons[] = {};
+        weapons[] = {
+            QGVAR(H_HelmetSpecBWinter),
+            QGVAR(TitanWinterAA),
+            QGVAR(TitanWinterAT)
+        };
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"A3USPCM_main","A3USPCM_util"};
+        requiredAddons[] = {"A3USPCM_main","A3USPCM_util","A3_Weapons_F_Launchers_Titan"};
         author = "$STR_A3USPCM_Author";
         authors[] = {"goreSplatter"};
         url = "$STR_A3USPCM_URL";
@@ -17,3 +21,4 @@ class CfgPatches {
 #include "CfgAddon.hpp"
 #include "CfgEventHandlers.hpp"
 #include "CfgVehicles.hpp"
+#include "CfgWeapons.hpp"
