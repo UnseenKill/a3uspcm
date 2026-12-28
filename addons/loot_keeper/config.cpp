@@ -6,7 +6,7 @@ class CfgPatches {
         units[] = {QGVAR(LootKeeperBox)};
         weapons[] = {};
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"A3USPCM_main","A3USPCM_util","A3_Supplies_F_Heli_CargoNets"};
+        requiredAddons[] = {"A3USPCM_main","A3USPCM_util","A3_Weapons_F_Ammoboxes"};
         author = "$STR_A3USPCM_Author";
         authors[] = {"goreSplatter"};
         url = "$STR_A3USPCM_URL";
