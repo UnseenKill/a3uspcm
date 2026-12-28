@@ -13,5 +13,9 @@
             <English>Transfer from...</English>
             <German>Übertragen von...</German>
         </Key>
+        <Key ID="STR_A3USPCM_Loot_Keeper_TransferAction_HintMessage">
+            <English>Select the container to transfer items from.</English>
+            <German>Wählen Sie den Behälter aus, von dem die Gegenstände übertragen werden sollen.</German>
+        </Key>
     </Package>
 </Project>
