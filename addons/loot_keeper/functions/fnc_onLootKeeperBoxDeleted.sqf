@@ -26,9 +26,19 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _box) exitWith {};
 
-INFO_1("Deleting reference to loot keeper box %1",_box getVariable QGVAR(uuid));
+private _uuid = _box getVariable QGVAR(uuid);
+
+INFO_1("Deleting reference to loot keeper box %1",_uuid);
+
+// Remove this loot keeper
+GVAR(lootKeepers) deleteAt _uuid;
 
 // Also remove null entries; they shouldn't _be_ there, but just in case
-GVAR(lootKeepers) = GVAR(lootKeepers) - [_box, objNull];
+GVAR(lootKeepers) apply {
+    if (isNull(GVAR(lootKeepers) get _x)) then {
+        WARNING_1("Found null entry in loot keepers at key %1",_x);
+        GVAR(lootKeepers) deleteAt _x;
+    };
+};
 
 nil;

@@ -28,6 +28,14 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _box) exitWith {};
 
-_box setVariable[QGVAR(uuid), _saveData get "uuid"];
+private _uuidOld = _box getVariable QGVAR(uuid);
+private _uuidNew = _saveData get "uuid";
+
+INFO_3("Updating loot keeper box %1 from UUID %2 (post-init) to UUID %3 (save data)",_box,_uuidOld,_uuidNew);
+
+_box setVariable[QGVAR(uuid), _uuidNew];
+
+GVAR(lootKeepers) deleteAt _uuidOld;
+GVAR(lootKeepers) set[_uuidNew, _box];
 
 nil;

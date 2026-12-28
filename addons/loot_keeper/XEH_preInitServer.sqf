@@ -1,5 +1,5 @@
 #include "script_component.hpp"
 
-GVAR(lootKeepers) = [];
+GVAR(lootKeepers) = createHashMap;
 
 nil;

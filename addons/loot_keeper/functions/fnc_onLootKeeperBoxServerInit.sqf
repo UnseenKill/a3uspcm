@@ -27,12 +27,13 @@ if !assert(params[
 
 if !assert(!isNull _box) exitWith {};
 
-GVAR(lootKeepers) pushBackUnique _box;
-
 // Initialize fresh UUID; will be overwritten by save data setter if available
-_box setVariable[QGVAR(uuid), [] call CBA_fnc_createUUID];
+private _uuid = [] call CBA_fnc_createUUID;
+_box setVariable[QGVAR(uuid), _uuid];
 
-INFO_2("Initialized loot keeper box %1 with UUID %2",_box,_box getVariable QGVAR(uuid));
+GVAR(lootKeepers) set[_uuid, _box];
+
+INFO_2("Initialized loot keeper box %1 with UUID %2",_box,_uuid);
 
 // Register event handlers
 _box addEventHandler["Deleted", LINKFUNC(onLootKeeperBoxDeleted)];
