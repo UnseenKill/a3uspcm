@@ -27,6 +27,6 @@ if !assert(params[
 
 if !assert(!isNull _box) exitWith {};
 
-/* ... */
+GVAR(lootKeepers) pushBackUnique _box;
 
 nil;
