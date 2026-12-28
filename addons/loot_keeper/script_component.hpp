@@ -1,7 +1,7 @@
 #define COMPONENT loot_keeper
 
-#define DEBUG_MODE_NORMAL
-// #define DEBUG_MODE_FULL
+// #define DEBUG_MODE_NORMAL
+#define DEBUG_MODE_FULL
 // #define DISABLE_COMPILE_CACHE
 
 #ifdef DEBUG_ENABLED_LOOT_KEEPER
