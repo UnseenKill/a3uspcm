@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="A3USPCM">
+    <Package name="Loot_Keeper">
+        <Key ID="STR_A3USPCM_Loot_Keeper_AssetLootKeeperBox_DisplayName">
+            <English>Loot Keeper Box</English>
+            <German>Beutekiste</German>
+        </Key>
+        <Key ID="STR_A3USPCM_Loot_Keeper_Component">
+            <English>A3USPCM - Loot Keeper Component</English>
+            <German>A3USPCM - Loot Keeper Komponente</German>
+        </Key>
+    </Package>
+</Project>
