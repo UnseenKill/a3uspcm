@@ -1,0 +1,10 @@
+PREP(dataSerialize);
+PREP(dataUnserialize);
+PREP(onEventGameLoad);
+PREP(onEventGameSave);
+PREP(onLootKeeperBoxClientInit);
+PREP(onLootKeeperBoxDeleted);
+PREP(onLootKeeperBoxServerInit);
+PREP(saveDataGetter);
+PREP(saveDataSetter);
+PREP(transferStart);

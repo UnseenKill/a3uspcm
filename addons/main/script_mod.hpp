@@ -24,6 +24,16 @@
     #endif
 #endif
 
+// For immediate full-on debugging spam during development
+/*
+#ifndef DEBUG_MODE_FULL
+    #define DEBUG_MODE_FULL
+    #ifdef DEBUG_MODE_NORMAL
+        #undef DEBUG_MODE_NORMAL
+    #endif
+#endif
+*/
+
 #ifdef __A3USPCM_PRODUCTION__
     // Remove CfgFunction adding headers and disable SCRIPT macro
     #define SKIP_FUNCTION_HEADER // [Enable for release]
