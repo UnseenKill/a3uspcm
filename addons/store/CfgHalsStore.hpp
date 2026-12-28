@@ -46,7 +46,12 @@ class CfgHALsAddons {
                 A3U_STORE_ITEM(EGVAR(assets,DecryptKeyPack_O),6800,3);
                 A3U_STORE_ITEM(EGVAR(assets,DecryptKeySingle_O),875,20);
                 A3U_STORE_ITEM(EGVAR(advanced_ai_orders,ItemRadio),650,A3U_STORE_PN_STOCK);
+                A3U_STORE_ITEM(EGVAR(weapons,H_HelmetSpecBWinter),900,A3U_STORE_MISC_STOCK);
             };
+    		class launchersVanilla {
+                A3U_STORE_ITEM(EGVAR(weapons,TitanWinterAA),3500,3);
+                A3U_STORE_ITEM(EGVAR(weapons,TitanWinterAT),3500,3);
+	    	};
         };
 
         class stores {
