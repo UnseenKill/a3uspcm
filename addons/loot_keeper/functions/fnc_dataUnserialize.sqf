@@ -33,9 +33,19 @@ clearMagazineCargoGlobal _box;
 clearItemCargoGlobal _box;
 clearWeaponCargoGlobal _box;
 
-_box addBackpackCargoGlobal(_data get "backpack");
-_box addItemCargoGlobal(_data get "items");
-_box addMagazineCargoGlobal(_data get "magazines");
+#define RESTORE_INVENTORY(type,function) if true then {\
+    private _keyValues = _data get(type); \
+    TRACE_1(type,_keyValues); \
+    ((_keyValues select 0) createHashMapFromArray (_keyValues select 1)) apply { \
+        TRACE_2(QFUNC(dataUnserialize_)+type,_x,_y); \
+        _box function[_x, _y]; \
+    }; \
+}
+
+RESTORE_INVENTORY(QUOTE(backpack),addBackpackCargoGlobal);
+RESTORE_INVENTORY(QUOTE(items),addItemCargoGlobal);
+RESTORE_INVENTORY(QUOTE(magazines),addMagazineCargoGlobal);
+#undef RESTORE_INVENTORY
 
 _data get "weapons" apply {
     TRACE_1(QFUNC(dataUnserialize),_x);

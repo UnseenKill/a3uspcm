@@ -26,8 +26,8 @@ if !assert(params[
 ]) exitWith {};
 
 _saveData set[QADDON, createHashMapFromArray(GVAR(lootKeepers) apply {
-    private _box = _x;
-    private _uuid = _box getVariable QGVAR(uuid);
+    private _box = _y;
+    private _uuid = _x;
     private _data = [_box] call FUNC(dataSerialize);
 
     TRACE_3(QFUNC(onEventGameSave),_uuid,_box,_data);
