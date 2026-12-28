@@ -25,7 +25,7 @@ _this spawn {
     LOG("running server init callbacks");
 
     GVAR(ServerInitCallbacks) apply {
-        [] call _x;
+        [_x, []] call CBA_fnc_directCall;
     };
 
     GVAR(initServerDone) = true;
