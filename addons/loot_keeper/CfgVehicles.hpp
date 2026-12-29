@@ -5,7 +5,7 @@ class CfgVehicles {
         displayName = CSTRING(AssetLootKeeperBox_DisplayName);
         editorPreview = QPATHTOEF(assets,ui\assets-LootKeeperBox.jpg);
 
-        A3A_core_canEmptyIntoArsenal = 0;
+        A3A_core_denyEmptyIntoArsenal = 1;
         A3A_core_saveDataGetter = QUOTE(call FUNC(saveDataGetter));
         A3A_core_saveDataSetter = QUOTE(call FUNC(saveDataSetter));
 
