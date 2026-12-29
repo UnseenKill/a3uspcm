@@ -7,10 +7,17 @@ class CfgPatches {
         weapons[] = {
             QGVAR(H_HelmetSpecBWinter),
             QGVAR(TitanWinterAA),
-            QGVAR(TitanWinterAT)
+            QGVAR(TitanWinterAT),
+            QGVAR(MRAWS0Winter),
+            QGVAR(MRAWS1Winter)
         };
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"A3USPCM_main","A3USPCM_util","A3_Weapons_F_Launchers_Titan"};
+        requiredAddons[] = {
+            "A3USPCM_main",
+            "A3USPCM_util",
+            "A3_Weapons_F_Launchers_Titan",
+            "A3_Weapons_F_Tank_Launchers_MRAWS"
+        };
         author = "$STR_A3USPCM_Author";
         authors[] = {"goreSplatter"};
         url = "$STR_A3USPCM_URL";

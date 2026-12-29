@@ -5,6 +5,14 @@
             <English>Enhanced Combat Helmet (Winter)</English>
             <German>Gefechtshelm (Winter, verbessert)</German>
         </Key>
+        <Key ID="STR_A3USPCM_Weapons_AssetMRAWS0Winter">
+            <English>MAAWS Mk4 Mod 0 (Winter)</English>
+            <German>MAAWS Mk4 Mod 0 (Winter)</German>
+        </Key>
+        <Key ID="STR_A3USPCM_Weapons_AssetMRAWS1Winter">
+            <English>MAAWS Mk4 Mod 1 (Winter)</English>
+            <German>MAAWS Mk4 Mod 1 (Winter)</German>
+        </Key>
         <Key ID="STR_A3USPCM_Weapons_AssetTitanWinterAA">
             <English>Titan MPRL (Winter)</English>
             <German>Titan MPRL (Winter)</German>
