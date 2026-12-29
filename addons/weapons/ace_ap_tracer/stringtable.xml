@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="A3USPCM">
+    <Package name="Weapons_ACE_AP_Tracer">
+        <Key ID="STR_A3USPCM_Weapons_ACE_AP_Tracer_30Rnd_556x45_Stanag_M995_AP_TracerGreen_mag_Description">
+            <Original>Caliber: 5.56x45 mm NATO (Mk262)&lt;br /&gt;Rounds: 30&lt;br /&gt;Tracer: Green</Original>
+            <German>Kaliber: 5,56x45 mm NATO (Mk262)&lt;br /&gt;Patronen: 30&lt;br /&gt;Leuchtspur: grün</German>
+        </Key>
+        <Key ID="STR_A3USPCM_Weapons_ACE_AP_Tracer_30Rnd_556x45_Stanag_M995_AP_TracerGreen_mag_Name">
+            <Original>5.56 mm 30Rnd Tracer (Green) Mag (M995 AP)</Original>
+            <German>5,56 mm 30-Patronen-Trace-Magazin (M995 AP, Leuchtspur grün)</German>
+        </Key>
+        <Key ID="STR_A3USPCM_Weapons_ACE_AP_Tracer_30Rnd_556x45_Stanag_M995_AP_TracerGreen_mag_NameShort">
+            <Original>5.56 mm AP Trc</Original>
+            <German>5,56 mm AP LS</German>
+        </Key>
+        <Key ID="STR_A3USPCM_Weapons_ACE_AP_Tracer_30Rnd_556x45_Stanag_M995_AP_TracerRed_mag_Description">
+            <Original>Caliber: 5.56x45 mm NATO (Mk262)&lt;br /&gt;Rounds: 30&lt;br /&gt;Tracer: Red</Original>
+            <German>Kaliber: 5,56x45 mm NATO (Mk262)&lt;br /&gt;Patronen: 30&lt;br /&gt;Leuchtspur: rot</German>
+        </Key>
+        <Key ID="STR_A3USPCM_Weapons_ACE_AP_Tracer_30Rnd_556x45_Stanag_M995_AP_TracerRed_mag_Name">
+            <Original>5.56 mm 30Rnd Tracer (Red) Mag (M995 AP)</Original>
+            <German>5,56 mm 30-Patronen-Trace-Magazin (M995 AP, Leuchtspur rot)</German>
+        </Key>
+        <Key ID="STR_A3USPCM_Weapons_ACE_AP_Tracer_30Rnd_556x45_Stanag_M995_AP_TracerRed_mag_NameShort">
+            <Original>5.56 mm AP Trc</Original>
+            <German>5,56 mm AP LS</German>
+        </Key>
+        <Key ID="STR_A3USPCM_Weapons_ACE_AP_Tracer_30Rnd_556x45_Stanag_M995_AP_TracerYellow_mag_Description">
+            <Original>Caliber: 5.56x45 mm NATO (Mk262)&lt;br /&gt;Rounds: 30&lt;br /&gt;Tracer: Yellow</Original>
+            <German>Kaliber: 5,56x45 mm NATO (Mk262)&lt;br /&gt;Patronen: 30&lt;br /&gt;Leuchtspur: gelb</German>
+        </Key>
+        <Key ID="STR_A3USPCM_Weapons_ACE_AP_Tracer_30Rnd_556x45_Stanag_M995_AP_TracerYellow_mag_Name">
+            <Original>5.56 mm 30Rnd Tracer (Yellow) Mag (M995 AP)</Original>
+            <German>5,56 mm 30-Patronen-Trace-Magazin (M995 AP, Leuchtspur gelb)</German>
+        </Key>
+        <Key ID="STR_A3USPCM_Weapons_ACE_AP_Tracer_30Rnd_556x45_Stanag_M995_AP_TracerYellow_mag_NameShort">
+            <Original>5.56 mm AP Trc</Original>
+            <German>5,56 mm AP LS</German>
+        </Key>
+    </Package>
+</Project>
