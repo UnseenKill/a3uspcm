@@ -36,6 +36,11 @@ if (isNull _object || _type isNotEqualTo "Intel_Small") exitWith {
 
 LOG_3("%1(): overriding type ""%2"" for %3",QFUNC(onEventFlagActionBefore),_type,_object);
 
+// Hook into "Intel_Small" set on units to later on be able to reveal intel on map
+if (_type isEqualTo "Intel_Small") then {
+    _object setVariable[QEGVAR(menu,hasIntel), true];
+};
+
 call FUNC(overrideIntelSmallAction);
 
 true;
