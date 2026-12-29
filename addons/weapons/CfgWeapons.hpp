@@ -35,6 +35,7 @@ class CfgWeapons {
     };
 
     class GVAR(MRAWS0Winter): launch_MRAWS_olive_rail_F {
+        baseWeapon = QGVAR(MRAWS0Winter);
         displayName = CSTRING(AssetMRAWS0Winter);
 
         picture = QPATHTOF(data\icon_MRAWS0Winter_ca.paa);
@@ -45,6 +46,7 @@ class CfgWeapons {
     };
 
     class GVAR(MRAWS1Winter): launch_MRAWS_olive_F {
+        baseWeapon = QGVAR(MRAWS1Winter);
         displayName = CSTRING(AssetMRAWS1Winter);
 
         picture = QPATHTOF(data\icon_MRAWS1Winter_ca.paa);
