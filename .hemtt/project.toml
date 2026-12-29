@@ -49,3 +49,9 @@ short_circuit_bool_var = false
 unused = "Warning"
 # Promoted to warning
 undefined = "Warning"
+
+#Still broken for a few functions
+#
+#[lints.sqf.invalid_args]
+#options.header_regex = "ace"
+#options.check_function_calls = true

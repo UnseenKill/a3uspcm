@@ -25,13 +25,13 @@ if !assert(_vehicles isNotEqualTo []) exitWith {};
 
 private _group = createGroup[independent, true];
 private _crewClassKey = ["crewClassName","crewClassNameAI"] select GVAR(moduleMSE_useAI);
-private _crewClassType = [configFile >> QGVAR(Config) >> "moduleMSE" >> _crewClassKey, "STRING"] call CBA_fnc_getConfigEntry;
+private _crewClassType = getText(configFile >> QGVAR(Config) >> "moduleMSE" >> _crewClassKey);
 
 GVAR(groupsCount) = GVAR(groupsCount) + 1;
 
 private _groupName = format["%1 %2-%3",
-    [configFile >> QGVAR(Config) >> "moduleMSE" >> "groupName", "STRING"] call CBA_fnc_getConfigEntry,
-    [configFile >> QGVAR(Config) >> "moduleMSE" >> "groupPrefix", "NUMBER"] call CBA_fnc_getConfigEntry,
+    getText(configFile >> QGVAR(Config) >> "moduleMSE" >> "groupName"),
+    getText(configFile >> QGVAR(Config) >> "moduleMSE" >> "groupPrefix"),
     GVAR(groupsCount)];
 private _skill = EGVAR(aafc,aiSkill);
 if (_skill isEqualTo 0) then {
