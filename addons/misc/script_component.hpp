@@ -8,4 +8,6 @@
     #define DEBUG_MODE_FULL
 #endif
 
+#define A3A_COMPAT_OVERRIDES {"A3A_fnc_flagaction"}
+
 #include "\z\a3uspcm\addons\main\script_mod.hpp"

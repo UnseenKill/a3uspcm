@@ -8,6 +8,8 @@
     #define DEBUG_MODE_FULL
 #endif
 
+#define A3A_COMPAT_OVERRIDES {"A3A_fnc_enemyNearCheck"}
+
 #include "\z\a3uspcm\addons\main\script_mod.hpp"
 
 // Container must be closer than this many meters to arsenal box to unlock arsenal interactions
