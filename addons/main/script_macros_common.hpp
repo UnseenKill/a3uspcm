@@ -1,9 +1,18 @@
 #define MAINPREFIX z
 
-#define VERSION_CONFIG version = VERSION; \
+#define VERSION_CONFIG_MAIN version = VERSION; \
     versionStr = QUOTE(VERSION_STR); \
     versionAr[] = {VERSION_AR}; \
-    A3A_compatibility[] = {A3A_COMPAT_MAJOR, A3A_COMPAT_MINOR}
+    A3A_compatibility[] = {A3A_COMPAT_MAJOR, A3A_COMPAT_MINOR} ;\
+    A3A_extenderCompatibility[] = {A3A_COMPAT_MAJOR, A3A_COMPAT_MINOR} ;\
+    A3A_extenderType = QUOTE(A3A_COMPAT_TYPE)    
+
+#ifdef A3A_COMPAT_NO_OVERRIDES
+    #define VERSION_CONFIG VERSION_CONFIG_MAIN
+#else
+    #define VERSION_CONFIG VERSION_CONFIG_MAIN ;\
+    A3A_extenderOverrides[] = A3A_COMPAT_OVERRIDES
+#endif
 
 #include "\x\cba\addons\main\script_macros_common.hpp"
 
