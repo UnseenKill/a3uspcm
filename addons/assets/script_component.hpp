@@ -1,4 +1,5 @@
 #define COMPONENT assets
+#define A3A_COMPAT_TYPE configOnly
 
 #define DEBUG_MODE_NORMAL
 // #define DEBUG_MODE_FULL
