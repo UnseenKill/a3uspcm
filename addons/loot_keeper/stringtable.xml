@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="A3USPCM">
+    <Package name="Loot_Keeper">
+        <Key ID="STR_A3USPCM_Loot_Keeper_AssetLootKeeperBox_DisplayName">
+            <English>Loot Keeper Box</English>
+            <German>Beutekiste</German>
+        </Key>
+        <Key ID="STR_A3USPCM_Loot_Keeper_Component">
+            <English>A3USPCM - Loot Keeper Component</English>
+            <German>A3USPCM - Loot Keeper Komponente</German>
+        </Key>
+        <Key ID="STR_A3USPCM_Loot_Keeper_TransferAction_DisplayName">
+            <English>Transfer from...</English>
+            <German>Übertragen von...</German>
+        </Key>
+        <Key ID="STR_A3USPCM_Loot_Keeper_TransferAction_HintMessage">
+            <English>Select the container to transfer items from.</English>
+            <German>Wählen Sie den Behälter aus, von dem die Gegenstände übertragen werden sollen.</German>
+        </Key>
+    </Package>
+</Project>

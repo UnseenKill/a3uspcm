@@ -20,6 +20,18 @@ class A3U {
 class CfgHALsAddons {
     class CfgHALsStore {
         class categories {
+            class magazinesACE3 {
+                displayName = __EVAL(formatText ["%1 %2", "ACE3", localize "STR_A3AU_magazines"]);
+    			picture = "a3\ui_f\data\gui\Rsc\RscDisplayArsenal\cargoMag_ca.paa";
+
+                A3U_STORE_ITEM(ACE_30Rnd_556x45_Stanag_Mk262_mag,35,A3U_STORE_MZ_STOCK);
+                A3U_STORE_ITEM(ACE_30Rnd_556x45_Stanag_Mk318_mag,38,A3U_STORE_MZ_STOCK);
+                A3U_STORE_ITEM(ACE_30Rnd_556x45_Stanag_M995_AP_mag,45,A3U_STORE_MZ_STOCK);
+                A3U_STORE_ITEM(EGVAR(weapons_ace_ap_tracer,ACE_30Rnd_556x45_Stanag_M995_AP_TracerGreen),50,A3U_STORE_MZ_STOCK);
+                A3U_STORE_ITEM(EGVAR(weapons_ace_ap_tracer,ACE_30Rnd_556x45_Stanag_M995_AP_TracerRed),50,A3U_STORE_MZ_STOCK);
+                A3U_STORE_ITEM(EGVAR(weapons_ace_ap_tracer,ACE_30Rnd_556x45_Stanag_M995_AP_TracerYellow),50,A3U_STORE_MZ_STOCK);
+            };
+
             class pointersACE3 {
                 displayName = __EVAL(formatText ["%1 %2", "ACE3", localize "STR_A3AU_misc"]);
     			picture = "a3\ui_f\data\gui\Rsc\RscDisplayArsenal\backpack_ca.paa";
@@ -37,6 +49,7 @@ class CfgHALsAddons {
             class ace3_stock {
                 displayName = "$STR_ARMS_DEALER_STORE";
                 categories[] = {
+                    "magazinesACE3",
                     "pointersACE3"
                 };
             };

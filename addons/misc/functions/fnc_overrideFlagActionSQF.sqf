@@ -26,8 +26,11 @@ LOG("Hooking into A3A_fnc_flagAction ...");
 
 GVAR(A3A_fnc_flagAction) = A3A_fnc_flagAction;
 A3A_fnc_flagAction = {
+    if !(isNil { [CBA_EVENT_A3U_FLAGACTION_BEFORE, _this] call EFUNC(util,triggerResultEvent) }) exitWith {
+        LOG_2("%1(): %2 event declined by result event",QFUNC(overrideFlagActionSQF),CBA_EVENT_A3U_FLAGACTION_BEFORE);
+    };
     call GVAR(A3A_fnc_flagAction);
-    [CBA_EVENT_A3U_FLAGACTION, _this] call CBA_fnc_localEvent;
+    [CBA_EVENT_A3U_FLAGACTION_AFTER, _this] call CBA_fnc_localEvent;
 };
 
 nil;

@@ -13,6 +13,12 @@
 // Antistasi Ultimate compatibility
 #define A3A_COMPAT_MAJOR 12
 #define A3A_COMPAT_MINOR 4
+#ifndef A3A_COMPAT_TYPE
+    #define A3A_COMPAT_TYPE full
+#endif
+#ifndef A3A_COMPAT_OVERRIDES
+    #define A3A_COMPAT_OVERRIDES {}
+#endif
 
 // Define DEBUG_MODE_FULL for full debug mode when not in production and not
 // otherwise already specified
@@ -23,6 +29,16 @@
         #endif
     #endif
 #endif
+
+// For immediate full-on debugging spam during development
+/*
+#ifndef DEBUG_MODE_FULL
+    #define DEBUG_MODE_FULL
+    #ifdef DEBUG_MODE_NORMAL
+        #undef DEBUG_MODE_NORMAL
+    #endif
+#endif
+*/
 
 #ifdef __A3USPCM_PRODUCTION__
     // Remove CfgFunction adding headers and disable SCRIPT macro

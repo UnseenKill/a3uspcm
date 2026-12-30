@@ -19,8 +19,6 @@ Returns:
 Author:
     goreSplatter
 ---------------------------------------------------------------------------- */
-disableSerialization;
-
 TRACE_1(QFUNC(onSellDialogOpen),_this);
 
 params[["_display",displayNull,[displayNull]]];

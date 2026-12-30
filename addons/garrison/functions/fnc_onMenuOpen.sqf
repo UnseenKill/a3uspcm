@@ -19,8 +19,6 @@ Returns:
 Author:
     goreSplatter
 ---------------------------------------------------------------------------- */
-disableSerialization;
-
 TRACE_1(QFUNC(onMenuOpen),_this);
 
 if !assert(params[

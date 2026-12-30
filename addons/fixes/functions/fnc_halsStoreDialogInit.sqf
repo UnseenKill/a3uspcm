@@ -25,8 +25,6 @@ TRACE_1(QFUNC(halsStoreDialogInit),_this);
 
 if !GVAR(storeQuickSell) exitWith {};
 
-disableSerialization;
-
 [] call {
     GVAR(halsStoreOriginalCode) = HALs_store_fnc_openStore;
     HALs_store_fnc_openStore = {

@@ -3,7 +3,7 @@
 Function: A3USPCM_misc_fnc_onA3UFlagActionEvent
 
 Description:
-    Event handler for CBA_EVENT_A3U_FLAGACTION event.
+    Event handler for CBA_EVENT_A3U_FLAGACTION_AFTER event.
 
 Parameters:
     0: _object - Flag object from initial `A3A_fnc_flagAction` call <OBJECT>
@@ -52,11 +52,6 @@ if (hideEnemyMarkers && { _type isEqualTo "take" }) exitWith {
             4
         ];
     };
-};
-
-// Hook into "Intel_Small" set on units to later on be able to reveal intel on map
-if (_type isEqualTo "Intel_Small") exitWith {
-    _object setVariable[QEGVAR(menu,hasIntel), true];
 };
 
 nil;

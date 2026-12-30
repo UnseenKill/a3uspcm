@@ -29,21 +29,21 @@ if !assert(!isNull _config) exitWith { "" };
 
 private _key = configName _config;
 private _params = switch true do {
-    case isArray(_config >> "params"): { [_config >> "params", "ARRAY"] call CBA_fnc_getConfigEntry };
-    case isText(_config >> "params"): { [_config >> "params", "STRING"] call CBA_fnc_getConfigEntry };
+    case isArray(_config >> "params"): { getArray(_config >> "params") };
+    case isText(_config >> "params"): { getText(_config >> "params") };
     default { [] };
 };
 
 GVAR(DiaryActions) set[_key, createHashMapFromArray[
-    ["action", [] call compile([_config >> "action", "STRING"] call CBA_fnc_getConfigEntry)],
+    ["action", [] call compile([_config >> "action", "STRING", ""] call CBA_fnc_getConfigEntry)],
     ["params", _params],
     ["config", _config]
 ]];
 
 private _action = format["<%1 expression='[%2] call %3'>%4</%1>", 
     ["execute","executeClose"] select ([_config >> "closeDiary", "NUMBER", 0] call CBA_fnc_getConfigEntry),
-    str _key, QFUNC(diaryExecuteAction), [_config >> "caption", "STRING"] call CBA_fnc_getConfigEntry];
+    str _key, QFUNC(diaryExecuteAction), [_config >> "caption", "STRING", ""] call CBA_fnc_getConfigEntry];
 
-if !isText(_config >> "text") exitWith { _action };
+if !(isText(_config >> "text")) exitWith { _action };
 
-format["%1 - %2", _action, [_config >> "text", "STRING"] call CBA_fnc_getConfigEntry];
+format["%1 - %2", _action, getText(_config >> "text")];
