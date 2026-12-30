@@ -15,4 +15,5 @@ class CfgPatches {
 };
 
 #include "CfgEventHandlers.hpp"
+#include "CfgUtilityItems.hpp"
 #include "CfgVehicles.hpp"
