@@ -40,7 +40,7 @@
     QEGVAR(weapons,ToggleSuppressors),
     [ELSTRING(weapons,Hotkeys_ToggleSuppressors), ELSTRING(weapons,Hotkeys_ToggleSuppressorsTooltip)],
     {},
-    { [player] call EFUNC(weapons,toggleSuppressors) }
+    { [player] spawn EFUNC(weapons,toggleSuppressors) }
 ] call CBA_fnc_addKeybind;
 
 [

@@ -9,7 +9,7 @@ class CfgPatches {
         };
         weapons[] = {};
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"a3uspcm_main","a3uspcm_store","EF_Weapons","A3A_hals"};
+        requiredAddons[] = {"A3USPCM_main","A3USPCM_store","EF_Weapons","A3A_hals"};
         skipWhenMissingDependencies = 1;
         author = "$STR_A3USPCM_Author";
         authors[] = {"goreSplatter"};

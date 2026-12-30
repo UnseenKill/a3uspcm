@@ -41,12 +41,14 @@ GVAR(sadStagingDistance) = 100;
 }] call CBA_fnc_addEventHandler;
 
 [CBA_EVENT_SETTINGS_SET_SECURITY_REFERENCE, {
+    params[["_pos", nil, [[]]]];
+
     switch true do {
-        case (!isNull cursorTarget): {
+        case !(isNull cursorTarget): {
             GVAR(securityReference) = cursorTarget;
             systemChat format[LLSTRING(Hint_SecurityReferenceSet_Vehicle), getText(configOf cursorTarget >> "displayName")];
         };
-        case (!isNil "_pos"): {
+        case !(isNil "_pos"): {
             GVAR(securityReference) = _pos;
             systemChat format[LLSTRING(Hint_SecurityReferenceSet_Position), mapGridPosition _pos];
         };

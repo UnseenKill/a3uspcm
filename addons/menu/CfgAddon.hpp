@@ -104,15 +104,6 @@ class GVAR(Config) {
                 };
             };
 
-            class IngameMusicPlaylistEditor {
-                caption = CSTRING(Miscellaneous_IngameMusicPlaylistEditorCaption);
-                text = CSTRING(Miscellaneous_IngameMusicPlaylistEditorText);
-                action = QFUNCMAIN(miscIngameMusicPlaylistEditor);
-                closeDiary = 1;
-                separator = 1;
-                condition = QUOTE(!isNil QQUOTE(DOUBLES(PREFIX,music)) && { DOUBLES(PREFIX,music) });
-            };
-
             class FixVoices {
                 caption = CSTRING(Miscellaneous_FixVoicesCaption);
                 text = CSTRING(Miscellaneous_FixVoicesText);
@@ -333,6 +324,7 @@ class GVAR(Config) {
                 text = CSTRING(Recruitment_LaunchAGMText);
                 action = QFUNCMAIN(recruitLaunchAGM);
                 collapseDiary = 1;
+                condition = QUOTE(!isNil QQUOTE(DOUBLES(PREFIX,garrison)) && { DOUBLES(PREFIX,garrison) });
             };
 
             class RenameHC {

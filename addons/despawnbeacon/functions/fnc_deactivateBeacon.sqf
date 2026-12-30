@@ -49,7 +49,7 @@ _this spawn {
     waitUntil { _beacon getVariable[QGVAR(ready), false] };
     TRACE_1(QFUNC(deactivateBeacon_cleanupState),_beacon);
 
-    crew _uav apply { deleteVehicle _x };
+    deleteVehicle crew _uav;
     deleteVehicle _uav;
 
     _beacon setVariable[QGVAR(UAV), nil, true];

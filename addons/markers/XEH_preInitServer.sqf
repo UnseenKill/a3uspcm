@@ -3,6 +3,14 @@
 #include "\x\A3A\addons\core\Includes\script_macros_defines.hpp"
 #include "\x\A3A\addons\core\Includes\cba_events.hpp"
 
+#ifndef CBA_EVENT_SERVER_GAME_NEW
+GVAR(storedMarkers) = createHashMap;
+#else
+[CBA_EVENT_SERVER_GAME_NEW, {
+    GVAR(storedMarkers) = createHashMap;
+}] call CBA_fnc_addEventHandler;
+#endif // CBA_EVENT_SERVER_GAME_NEW
+
 [CBA_EVENT_SERVER_GAME_LOAD, {
     if !assert(params[
         ["_saveData", nil, [createHashMap]]

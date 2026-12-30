@@ -24,8 +24,6 @@ Author:
 ---------------------------------------------------------------------------- */
 TRACE_1(QFUNC(halsStoreDialogAdjust),_this);
 
-disableSerialization;
-
 params[
     ["_display", displayNull, [displayNull]]
 ];

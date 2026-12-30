@@ -36,6 +36,8 @@ mission = "a3uspcm.VR"
 [lints.sqf]
 # Too generic; does not take into account `isNil` checks, for example
 direct_private = false
+# It says "should be avoided" but not why; makes no sense when used as a flow control statement
+exitwith_in_capture = false
 # Complains about if-elses whose branches would have to be exchanged leading to
 # one-line else statements you have to scroll for a bit because of a longer then
 if_not_else = false
@@ -47,3 +49,9 @@ short_circuit_bool_var = false
 unused = "Warning"
 # Promoted to warning
 undefined = "Warning"
+
+#Still broken for a few functions
+#
+#[lints.sqf.invalid_args]
+#options.header_regex = "ace"
+#options.check_function_calls = true

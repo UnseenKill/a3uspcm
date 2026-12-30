@@ -30,7 +30,10 @@ class CfgPatches {
             QGVAR(DecryptKeyRefuseReread)
         };
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"a3uspcm_main"};
+        requiredAddons[] = {
+            "A3USPCM_main",
+            "A3A_core" // for CfgUtilityItems
+        };
         author = "$STR_A3USPCM_Author";
         authors[] = {"goreSplatter"};
         url = "$STR_A3USPCM_URL";
@@ -44,6 +47,7 @@ class CfgPatches {
 #include "CfgMagazines.hpp"
 #include "CfgMagazineWells.hpp"
 #include "CfgSounds.hpp"
+#include "CfgUtilityItems.hpp"
 #include "CfgVehicles.hpp"
 #include "CfgWeapons.hpp"
 #include "Display3DEN.hpp"

@@ -8,6 +8,8 @@
     #define DEBUG_MODE_FULL
 #endif
 
+#define A3A_COMPAT_OVERRIDES {"A3A_fnc_buyVehicleDialog"}
+
 #include "\z\a3uspcm\addons\main\script_mod.hpp"
 
 #define CARGO_LOAD_MAX_DISTANCE 50
