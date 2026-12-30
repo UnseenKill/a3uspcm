@@ -11,4 +11,4 @@ PREP(handlerSupplyBoxPostInit);
 PREP(initBuildableObjects);
 PREP(initEmpThrowable);
 PREP(initItemContextMenu);
-PREP(initUtilityItems);
+PREP(sortUtilityItems);
