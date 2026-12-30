@@ -8,6 +8,9 @@
     #define DEBUG_MODE_FULL
 #endif
 
+#define A3A_COMPAT_NO_OVERRIDES
+#define A3A_COMPAT_TYPE configOnly
+
 #include "\z\a3uspcm\addons\main\script_mod.hpp"
 #include "\x\A3A\addons\core\Includes\script_macros_defines.hpp"
 #include "\x\A3A\addons\core\Includes\cba_events.hpp"
