@@ -1,5 +1,4 @@
 #define COMPONENT assets
-#define A3A_COMPAT_TYPE configOnly
 
 #define DEBUG_MODE_NORMAL
 // #define DEBUG_MODE_FULL
@@ -8,5 +7,8 @@
 #ifdef DEBUG_ENABLED_ASSETS
     #define DEBUG_MODE_FULL
 #endif
+
+#define A3A_COMPAT_NO_OVERRIDES
+#define A3A_COMPAT_TYPE configOnly
 
 #include "\z\a3uspcm\addons\main\script_mod.hpp"
