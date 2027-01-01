@@ -33,9 +33,5 @@
             <English>Delay in seconds before cursor target actions are executed</English>
             <German>Verzögerung in Sekunden bevor Cursorziel Aktionen ausgeführt werden</German>
         </Key>
-        <Key ID="STR_A3USPCM_Util_TextBtnOK">
-            <English>OK</English>
-            <German>OK</German>
-        </Key>
     </Package>
 </Project>
